@@ -1,0 +1,27 @@
+{
+  "_readme": "Edit this file to change your name, links and homepage copy. Everything marked REPLACE must be updated before launch.",
+  "name": "GlobalPMTeky",
+  "title": "Product Manager",
+  "siteUrl": "https://globalpmteky.vercel.app",
+  "positioning": "I turn complex business problems into products that work.",
+  "intro": "Product Manager working across business systems, financial platforms, performance intelligence and digital innovation. I connect business needs to product strategy, actionable requirements and disciplined execution.",
+  "about": "My work sits where business operations meet software: billing that has to reconcile to the shilling, performance dashboards that leadership actually decides from, and operational workflows that people use every day. I start from the problem, write requirements engineers can build from without guessing, and stay with the work through testing and release.",
+  "domains": [
+    "Business systems",
+    "Financial platforms",
+    "Performance intelligence",
+    "SaaS & subscriptions",
+    "AI-enabled workflows"
+  ],
+  "openTo": "Product Manager · Product Owner · Product Analyst · Innovation & Digital Transformation",
+  "email": "REPLACE-you@example.com",
+  "linkedin": "https://www.linkedin.com/in/REPLACE",
+  "location": "Nairobi, Kenya",
+  "cv": {
+    "path": "/cv/GlobalPMTeky-CV.pdf",
+    "updated": "2026-11-30"
+  },
+  "links": [
+    { "label": "LinkedIn", "href": "https://www.linkedin.com/in/REPLACE" }
+  ]
+}

@@ -1,0 +1,45 @@
+[
+  {
+    "organisation": "Zeraki",
+    "role": "Product Manager",
+    "period": "REPLACE — e.g. 2024 – Present",
+    "current": true,
+    "summary": "Product ownership for business systems used to run the company: performance management, billing and payments, subscriptions and activation, asset management and internal issue tracking.",
+    "responsibilities": [
+      "Own product discovery, requirements and prioritisation for internal business platforms.",
+      "Write PRDs, user stories, business rules and acceptance criteria for engineering delivery.",
+      "Coordinate engineering, finance, operations and leadership stakeholders through delivery.",
+      "Run testing and UAT, and verify behaviour against acceptance criteria before release."
+    ],
+    "achievements": [
+      "REPLACE with a verified achievement — only list outcomes you can evidence."
+    ],
+    "products": ["Performance Management", "Billing & Payments", "Subscriptions & Activation", "Asset Management", "Issue Tracker"]
+  },
+  {
+    "organisation": "Juduh",
+    "role": "Product Management",
+    "period": "REPLACE — e.g. 2023 – 2024",
+    "current": false,
+    "summary": "REPLACE — one sentence on the product and your remit.",
+    "responsibilities": [
+      "REPLACE — key responsibility.",
+      "REPLACE — key responsibility."
+    ],
+    "achievements": [],
+    "products": []
+  },
+  {
+    "organisation": "Creative Bits AI",
+    "role": "Business Analyst",
+    "period": "REPLACE — e.g. 2022 – 2023",
+    "current": false,
+    "summary": "REPLACE — one sentence on the AI products and your analysis work.",
+    "responsibilities": [
+      "Elicit and document business and functional requirements.",
+      "Map processes and identify opportunities for automation and AI assistance."
+    ],
+    "achievements": [],
+    "products": []
+  }
+]

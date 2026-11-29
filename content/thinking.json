@@ -1,0 +1,58 @@
+{
+  "intro": "Requirements are the visible output of product work, not the work itself. Most of the job is deciding what problem is worth solving, what evidence is good enough, and what we will say no to.",
+  "principles": [
+    {
+      "title": "Discovery before delivery",
+      "areas": ["Product discovery", "Customer & stakeholder research"],
+      "body": "I talk to the people who live with the problem — finance teams reconciling payments, managers reading dashboards, field staff logging assets — before writing a requirement. Discovery ends when the problem is clear enough to test, not when the interviews run out."
+    },
+    {
+      "title": "Define the problem in one sentence",
+      "areas": ["Problem definition"],
+      "body": "If the problem can't be stated plainly, the solution will sprawl. I write the problem, who has it, what it costs and how we will know it is solved before any solution is discussed."
+    },
+    {
+      "title": "Size the opportunity honestly",
+      "areas": ["Opportunity assessment"],
+      "body": "Revenue leakage, hours lost and decisions delayed are all costs. I estimate them with the data available, state the assumptions, and use them to compare opportunities rather than to justify a decision already made."
+    },
+    {
+      "title": "Vision and strategy as constraints",
+      "areas": ["Product vision", "Product strategy"],
+      "body": "A useful strategy tells the team what not to build. I translate business goals into a small number of product bets with explicit trade-offs."
+    },
+    {
+      "title": "Roadmaps that show intent, not promises",
+      "areas": ["Roadmap development"],
+      "body": "Now / Next / Later, tied to outcomes. Dates appear where they are real commitments; everything else is ordered by value and confidence."
+    },
+    {
+      "title": "Prioritise with a visible method",
+      "areas": ["Backlog prioritisation"],
+      "body": "RICE, value-versus-effort or MoSCoW — the framework matters less than making the reasoning visible, so stakeholders can challenge the inputs rather than the outcome."
+    },
+    {
+      "title": "Measure what changes behaviour",
+      "areas": ["Metrics & success measurement"],
+      "body": "Every initiative gets a success metric and a threshold before build starts. If the number wouldn't change a decision, it isn't the right number."
+    },
+    {
+      "title": "Name the risks early",
+      "areas": ["Risk assessment"],
+      "body": "Financial and operational systems fail at the edges: partial payments, backdated changes, duplicate records. I list edge cases and business rules up front, because they are cheaper to design than to patch."
+    },
+    {
+      "title": "Decide, record, revisit",
+      "areas": ["Product decision-making"],
+      "body": "Decisions are written down with their date, context and the evidence available at the time — so they can be revisited deliberately rather than relitigated by accident."
+    }
+  ],
+  "methodology": [
+    { "step": "Discover", "summary": "Understand customer needs and business problems.", "outputs": ["Stakeholder interviews", "Process maps", "Problem statement"] },
+    { "step": "Define", "summary": "Establish objectives, requirements and scope.", "outputs": ["PRD", "Success metrics", "Scope & non-goals"] },
+    { "step": "Design", "summary": "Translate requirements into user experiences and workflows.", "outputs": ["User journeys", "Workflow & state diagrams", "Business rules"] },
+    { "step": "Deliver", "summary": "Collaborate with engineering and business teams.", "outputs": ["User stories", "Sprint plans", "Dependency tracking"] },
+    { "step": "Validate", "summary": "Conduct testing and verify expected behaviour.", "outputs": ["Test cases", "UAT sign-off", "Defect triage"] },
+    { "step": "Measure", "summary": "Evaluate outcomes and identify improvements.", "outputs": ["KPI review", "Post-release review", "Next iteration"] }
+  ]
+}
