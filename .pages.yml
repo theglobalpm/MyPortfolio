@@ -1,0 +1,337 @@
+# Pages CMS configuration — gives this site a form-based editor at https://app.pagescms.org
+# Every save is a commit to GitHub; Vercel republishes the site about a minute later.
+
+media:
+  - name: images
+    label: Images
+    input: public/images
+    output: /images
+  - name: documents
+    label: Documents (CV)
+    input: public/cv
+    output: /cv
+
+content:
+  # ---------------------------------------------------------------- Case studies
+  - name: case-studies
+    label: Case studies
+    type: collection
+    path: content/case-studies
+    filename: "{primary}.md"
+    exclude: [_template.md]
+    view:
+      fields: [title, status, order]
+      primary: title
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: title
+        label: Project title
+        type: string
+        required: true
+      - name: slug
+        label: Web address (optional, lowercase-with-dashes, e.g. loan-origination; leave empty to use the file name)
+        type: string
+      - name: order
+        label: Position in the list (1 = first)
+        type: number
+        default: 10
+      - name: status
+        label: Status
+        type: select
+        default: in-progress
+        options:
+          values:
+            - { value: proposed, label: Proposed — designed, not built }
+            - { value: in-progress, label: In progress — being built or rolled out }
+            - { value: tested, label: Tested — validated in UAT, not live }
+            - { value: released, label: Released — live in production }
+      - name: reviewed
+        label: I have checked every claim on this page (removes the "Draft" note)
+        type: boolean
+        default: false
+      - name: summary
+        label: Summary (1–2 sentences, shown on cards and Google)
+        type: text
+        required: true
+      - name: domain
+        label: Product area (e.g. Financial platforms)
+        type: string
+      - name: organisation
+        label: Organisation
+        type: string
+      - name: role
+        label: Your role
+        type: string
+      - name: timeframe
+        label: Timeframe (e.g. Mar 2025 – Aug 2025)
+        type: string
+      - name: shortTitle
+        label: Short title (optional, used in Previous/Next links)
+        type: string
+      - name: focus
+        label: Focus areas (tags)
+        type: string
+        list: true
+      - name: contribution
+        label: Contributions
+        type: object
+        fields:
+          - name: personal
+            label: What I did
+            type: string
+            list: true
+          - name: team
+            label: What the team did
+            type: string
+            list: true
+      - name: metrics
+        label: Metrics (only numbers you can evidence)
+        type: object
+        list: true
+        fields:
+          - name: value
+            label: Value (e.g. 40% or 2 days)
+            type: string
+          - name: label
+            label: What it measures
+            type: string
+          - name: kind
+            label: Type
+            type: select
+            default: validated
+            options:
+              values:
+                - { value: validated, label: Verified result — achieved }
+                - { value: target, label: Target — not yet achieved }
+      - name: body
+        label: Case study (use Heading 2 for each section; they become the "On this page" menu)
+        type: rich-text
+        options:
+          media: images
+
+  # ---------------------------------------------------------------- Articles
+  - name: articles
+    label: Research & articles
+    type: collection
+    path: content/articles
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date, draft]
+      primary: title
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: date
+        label: Publication date
+        type: date
+        required: true
+      - name: summary
+        label: Summary
+        type: text
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+      - name: draft
+        label: Draft (hidden from the site)
+        type: boolean
+        default: true
+      - name: body
+        label: Article
+        type: rich-text
+        options:
+          media: images
+
+  # ---------------------------------------------------------------- Profile
+  - name: site
+    label: Profile & contact
+    type: file
+    path: content/site.json
+    fields:
+      - name: name
+        label: Name shown on the site
+        type: string
+      - name: title
+        label: Professional title
+        type: string
+      - name: positioning
+        label: Headline
+        type: text
+      - name: intro
+        label: Introduction (under the headline)
+        type: text
+      - name: about
+        label: About (Product thinking section on the home page)
+        type: text
+      - name: domains
+        label: Domains (chips in the profile card)
+        type: string
+        list: true
+      - name: openTo
+        label: Open to (roles, separated by " · ")
+        type: string
+      - name: email
+        label: Email
+        type: string
+      - name: linkedin
+        label: LinkedIn URL
+        type: string
+      - name: location
+        label: Location
+        type: string
+      - name: siteUrl
+        label: Website address
+        type: string
+      - name: cv
+        label: CV
+        type: object
+        fields:
+          - name: path
+            label: CV file (PDF)
+            type: file
+            options:
+              media: documents
+          - name: updated
+            label: CV last updated
+            type: date
+      - name: links
+        label: Professional links
+        type: object
+        list: true
+        fields:
+          - name: label
+            type: string
+          - name: href
+            label: URL
+            type: string
+
+  - name: experience
+    label: Experience
+    type: file
+    path: content/experience.json
+    list: true
+    fields:
+      - name: organisation
+        type: string
+      - name: role
+        type: string
+      - name: period
+        label: Period (e.g. Jan 2024 – Present)
+        type: string
+      - name: current
+        label: Current role
+        type: boolean
+      - name: summary
+        type: text
+      - name: responsibilities
+        type: string
+        list: true
+      - name: achievements
+        label: Selected achievements (verified only)
+        type: string
+        list: true
+      - name: products
+        label: Products worked on (tags)
+        type: string
+        list: true
+
+  - name: education
+    label: Education & research
+    type: file
+    path: content/education.json
+    fields:
+      - name: degrees
+        type: object
+        list: true
+        fields:
+          - name: qualification
+            type: string
+          - name: institution
+            type: string
+          - name: period
+            type: string
+          - name: note
+            type: string
+      - name: certifications
+        type: object
+        list: true
+        fields:
+          - name: name
+            type: string
+          - name: issuer
+            type: string
+          - name: year
+            type: string
+      - name: researchInterests
+        label: Research interests
+        type: string
+        list: true
+      - name: mbaResearch
+        label: MBA research
+        type: object
+        fields:
+          - name: confirmed
+            label: Title confirmed (show it on the site)
+            type: boolean
+          - name: title
+            type: string
+          - name: summary
+            type: text
+
+  - name: capabilities
+    label: Capabilities & tools
+    type: file
+    path: content/capabilities.json
+    fields:
+      - name: categories
+        type: object
+        list: true
+        fields:
+          - name: name
+            type: string
+          - name: items
+            type: string
+            list: true
+      - name: tools
+        label: Tools you have really used
+        type: string
+        list: true
+
+  - name: thinking
+    label: Product thinking
+    type: file
+    path: content/thinking.json
+    fields:
+      - name: intro
+        type: text
+      - name: principles
+        type: object
+        list: true
+        fields:
+          - name: title
+            type: string
+          - name: body
+            type: text
+          - name: areas
+            label: Tags
+            type: string
+            list: true
+      - name: methodology
+        label: Methodology steps
+        type: object
+        list: true
+        fields:
+          - name: step
+            type: string
+          - name: summary
+            type: string
+          - name: outputs
+            type: string
+            list: true

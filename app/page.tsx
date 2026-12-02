@@ -128,7 +128,7 @@ export default function HomePage() {
           <SectionHead
             index="01"
             label="Selected work"
-            title="Five products, end to end"
+            title={`${["One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"][cases.length - 1] ?? cases.length} product${cases.length === 1 ? "" : "s"}, end to end`}
             id="work-title"
             description="Each case study follows the same structure — from problem and discovery to business rules, delivery and outcomes — and separates what I did from what the team did."
           />

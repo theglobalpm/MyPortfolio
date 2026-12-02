@@ -101,8 +101,8 @@ function toCaseStudy(file: string): CaseStudy {
   const { data, content } = matter(raw);
   const { html, toc } = renderMarkdown(content);
   return {
-    slug: data.slug ?? file.replace(/\.md$/, ""),
-    order: data.order ?? 99,
+    slug: String(data.slug || file.replace(/\.md$/, "")).trim(),
+    order: Number(data.order ?? 99),
     title: data.title,
     shortTitle: data.shortTitle,
     status: (data.status ?? "proposed") as ProjectStatus,
@@ -114,7 +114,7 @@ function toCaseStudy(file: string): CaseStudy {
     focus: data.focus ?? [],
     personal: data.contribution?.personal ?? [],
     team: data.contribution?.team ?? [],
-    metrics: data.metrics ?? [],
+    metrics: (data.metrics ?? []).filter((m: Metric) => m && m.value),
     reviewed: data.reviewed === true,
     html,
     toc,
@@ -151,7 +151,7 @@ function toArticle(file: string): Article {
   const words = content.split(/\s+/).filter(Boolean).length;
   const date = data.date instanceof Date ? data.date.toISOString().slice(0, 10) : String(data.date ?? "");
   return {
-    slug: data.slug ?? file.replace(/\.md$/, ""),
+    slug: String(data.slug || file.replace(/\.md$/, "")).trim(),
     title: data.title,
     date,
     summary: data.summary ?? "",
