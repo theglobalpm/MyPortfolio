@@ -197,7 +197,7 @@ export default function HomePage() {
             label="Research & writing"
             title="Notes from the work"
             id="research-title"
-            description={`${education.degrees[0].qualification}, ${education.degrees[0].institution.split(" (")[0]}. Writing on product practice, AI and digital transformation.`}
+            description={`${education.degrees[0] ? `${education.degrees[0].qualification}, ${education.degrees[0].institution.split(" (")[0]}. ` : ""}Writing on product practice, AI and digital transformation.`}
           />
           {articles.length ? (
             <div>

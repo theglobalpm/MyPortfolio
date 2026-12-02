@@ -4,10 +4,10 @@ import matter from "gray-matter";
 import { marked } from "marked";
 
 import site from "@/content/site.json";
-import experience from "@/content/experience.json";
-import capabilities from "@/content/capabilities.json";
-import education from "@/content/education.json";
-import thinking from "@/content/thinking.json";
+import experienceRaw from "@/content/experience.json";
+import capabilitiesRaw from "@/content/capabilities.json";
+import educationRaw from "@/content/education.json";
+import thinkingRaw from "@/content/thinking.json";
 
 // Tidy values typed in the editor (stray spaces around names, titles, links).
 for (const k of ["name", "title", "email", "linkedin", "location"] as const) {
@@ -18,7 +18,42 @@ site.domains = (site.domains ?? []).map((d) => String(d).trim()).filter(Boolean)
 // If the CV field is cleared in the editor, keep the download working.
 site.cv = { ...site.cv, path: (site.cv?.path || "/cv/GlobalPMTeky-CV.pdf").trim() };
 
-export { site, experience, capabilities, education, thinking };
+/* Content typed loosely so fields left empty or removed in the editor never break the build. */
+type Raw = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
+const arr = (v: unknown): string[] => (Array.isArray(v) ? v.map((x) => String(x ?? "").trim()).filter(Boolean) : []);
+const str = (v: unknown) => (v == null ? "" : String(v).trim());
+
+export type Job = {
+  organisation: string; role: string; period: string; current: boolean; summary: string;
+  responsibilities: string[]; achievements: string[]; products: string[];
+};
+export const experience: Job[] = ((experienceRaw as unknown as Raw[]) ?? []).map((j) => ({
+  organisation: str(j.organisation), role: str(j.role), period: str(j.period), current: !!j.current,
+  summary: str(j.summary), responsibilities: arr(j.responsibilities), achievements: arr(j.achievements), products: arr(j.products),
+})).filter((j) => j.organisation);
+
+const eduR = (educationRaw as unknown as Raw) ?? {};
+export const education = {
+  degrees: ((eduR.degrees ?? []) as Raw[]).map((d) => ({ qualification: str(d.qualification), institution: str(d.institution), period: str(d.period), note: str(d.note) })),
+  certifications: ((eduR.certifications ?? []) as Raw[]).map((c) => ({ name: str(c.name), issuer: str(c.issuer), year: str(c.year) })).filter((c) => c.name),
+  researchInterests: arr(eduR.researchInterests),
+  mbaResearch: { confirmed: !!eduR.mbaResearch?.confirmed, title: str(eduR.mbaResearch?.title), summary: str(eduR.mbaResearch?.summary) },
+};
+
+const capR = (capabilitiesRaw as unknown as Raw) ?? {};
+export const capabilities = {
+  categories: ((capR.categories ?? []) as Raw[]).map((c) => ({ name: str(c.name), items: arr(c.items) })).filter((c) => c.name),
+  tools: arr(capR.tools),
+};
+
+const thR = (thinkingRaw as unknown as Raw) ?? {};
+export const thinking = {
+  intro: str(thR.intro),
+  principles: ((thR.principles ?? []) as Raw[]).map((p) => ({ title: str(p.title), body: str(p.body), areas: arr(p.areas) })).filter((p) => p.title),
+  methodology: ((thR.methodology ?? []) as Raw[]).map((m) => ({ step: str(m.step), summary: str(m.summary), outputs: arr(m.outputs) })).filter((m) => m.step),
+};
+
+export { site };
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
 

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function ResearchPage() {
   const articles = getArticles();
   const mba = education.mbaResearch;
-  const mbaDegree = education.degrees[0];
+  const mbaDegree = education.degrees[0] ?? { qualification: "", institution: "" };
   return (
     <>
       <section className="page-head">
