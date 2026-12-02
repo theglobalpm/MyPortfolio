@@ -9,23 +9,15 @@
   {
     "organisation": "Juduh",
     "role": "Product Management",
-    "period": "REPLACE — e.g. 2023 – 2024",
+    "period": "January 2025-December 2025",
     "current": false,
-    "summary": "REPLACE — one sentence on the product and your remit.",
-    "responsibilities": [
-      "REPLACE — key responsibility.",
-      "REPLACE — key responsibility."
-    ]
+    "summary": "• Led end-to-end product discovery and strategy for Akili Security, an AI-driven security intelligence platform designed to detect, correlate, and explain complex threat patterns across digital systems."
   },
   {
     "organisation": "Creative Bits AI",
     "role": "Business Analyst",
-    "period": "REPLACE — e.g. 2022 – 2023",
+    "period": "January 2025-January 2026",
     "current": false,
-    "summary": "REPLACE — one sentence on the AI products and your analysis work.",
-    "responsibilities": [
-      "Elicit and document business and functional requirements.",
-      "Map processes and identify opportunities for automation and AI assistance."
-    ]
+    "summary": "• Bridging requirements analysis and quality assurance, ensuring every feature delivered aligns with user needs and business objectives."
   }
 ]
