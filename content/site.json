@@ -1,10 +1,8 @@
 {
-  "_readme": "Edit this file to change your name, links and homepage copy. Everything marked REPLACE must be updated before launch.",
-  "name": "Gatwiri Ireri",
+  "name": "Gatwiri Ireri ",
   "title": "Product Manager",
-  "siteUrl": "https://globalpmteky.vercel.app",
   "positioning": "I turn complex business problems into products that work.",
-  "intro": "Product Manager working across business systems, financial platforms, performance intelligence and digital innovation. I connect business needs to product strategy, actionable requirements and disciplined execution.",
+  "intro": "I'm a Product Manager with experience across security, multi-client project delivery and Ed-tech, working with SaaS, financial-services and education organisations. Today, I own an internal CRM that powers billing and payments for more than 5,000 schools across six African markets: Kenya, Uganda, Tanzania, Zambia, Zimbabwe and Ghana. It also drives issue and incident management and sales performance management. I'm now leading the automation of manual business operations, beginning with an asset management system that will bring every asset in the organisation under one roof.\n\nMy work spans the full product lifecycle: end-to-end discovery and solution exploration, product strategy and decision-making, PRDs, user stories and test cases, usability testing, and stakeholder management and training. To raise quality and speed, I'm building an AI agent that automates QA testing in my own workflow. I'm a curious, continuous learner, always exploring AI workflows that make product management smarter.",
   "about": "My work sits where business operations meet software: billing that has to reconcile to the shilling, performance dashboards that leadership actually decides from, and operational workflows that people use every day. I start from the problem, write requirements engineers can build from without guessing, and stay with the work through testing and release.",
   "domains": [
     "Business systems",
@@ -17,11 +15,15 @@
   "email": "REPLACE-you@example.com",
   "linkedin": "https://www.linkedin.com/in/REPLACE",
   "location": "Nairobi, Kenya",
+  "siteUrl": "https://globalpmteky.vercel.app",
   "cv": {
     "path": "/cv/GlobalPMTeky-CV.pdf",
     "updated": "2026-11-30"
   },
   "links": [
-    { "label": "LinkedIn", "href": "https://www.linkedin.com/in/REPLACE" }
+    {
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/in/REPLACE"
+    }
   ]
 }
