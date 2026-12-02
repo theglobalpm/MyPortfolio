@@ -14,6 +14,10 @@ for (const k of ["name", "title", "email", "linkedin", "location"] as const) {
   if (typeof site[k] === "string") (site as Record<string, unknown>)[k] = (site[k] as string).trim();
 }
 
+site.domains = (site.domains ?? []).map((d) => String(d).trim()).filter(Boolean);
+// If the CV field is cleared in the editor, keep the download working.
+site.cv = { ...site.cv, path: (site.cv?.path || "/cv/GlobalPMTeky-CV.pdf").trim() };
+
 export { site, experience, capabilities, education, thinking };
 
 const CONTENT_DIR = path.join(process.cwd(), "content");

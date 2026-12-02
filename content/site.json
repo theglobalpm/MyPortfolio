@@ -7,16 +7,17 @@
   "domains": [
     "Product Management & Development",
     "Product Analytics & Business Intelligence",
-    "Prototyping ",
+    "Prototyping",
     "SaaS & subscriptions",
     "AI-enabled Quality Assurance (Testing)"
   ],
   "openTo": "Product Manager · Product Owner · Product Analyst · Innovation & Digital Transformation",
-  "email": "irerigatwiri@gmail.com ",
+  "email": "irerigatwiri@gmail.com",
   "linkedin": "https://ke.linkedin.com/in/gatwiri-ireri-365089449",
   "location": "Nairobi, Kenya",
-  "siteUrl": "https://globalpmteky.vercel.app",
+  "siteUrl": "https://gatwiriirerimy-portfolio.vercel.app",
   "cv": {
+    "path": "/cv/GlobalPMTeky-CV.pdf",
     "updated": "2026-11-30"
   },
   "links": [
