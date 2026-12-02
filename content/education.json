@@ -3,27 +3,16 @@
     {
       "qualification": "MBA, Strategic Management",
       "institution": "Jomo Kenyatta University of Agriculture and Technology (JKUAT)",
-      "period": "REPLACE — e.g. 2024 – 2026",
-      "note": ""
+      "period": "2026- 2028"
     },
     {
-      "qualification": "REPLACE — previous qualification",
-      "institution": "REPLACE — institution",
-      "period": "REPLACE",
-      "note": ""
+      "qualification": "Bachelor of Business Information Technology ",
+      "institution": "Multimedia University of Kenya ",
+      "period": "2022"
     }
   ],
-  "certifications": [],
-  "researchInterests": [
-    "AI agents in product discovery and delivery",
-    "Digital transformation in African enterprises",
-    "Performance intelligence and data-driven management",
-    "Strategy execution in technology organisations"
-  ],
   "mbaResearch": {
-    "_readme": "Set confirmed to true and fill in title/summary once the research title is approved.",
     "confirmed": false,
-    "title": "",
     "summary": "Master's research project — title and scope to be confirmed."
   }
 }
