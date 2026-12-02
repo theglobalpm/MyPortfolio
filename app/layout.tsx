@@ -64,7 +64,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <div className="backdrop" aria-hidden="true" />
-        <SiteHeader name={site.name} cvPath={site.cv.path} />
+        <SiteHeader name={site.name} cvPath={site.showCv ? site.cv.path : undefined} />
         <main id="main">{children}</main>
         <SiteFooter />
         <Analytics />

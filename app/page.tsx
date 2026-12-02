@@ -57,10 +57,12 @@ export default function HomePage() {
                 Explore My Work
                 <ArrowRight />
               </Link>
-              <TrackedLink className="btn" href={site.cv.path} download event="cv_download" eventData={{ from: "hero" }}>
-                <Download />
-                Download CV
-              </TrackedLink>
+              {site.showCv && (
+                <TrackedLink className="btn" href={site.cv.path} download event="cv_download" eventData={{ from: "hero" }}>
+                  <Download />
+                  Download CV
+                </TrackedLink>
+              )}
               <Link href="/contact" className="btn btn-ghost">
                 Contact
               </Link>

@@ -189,6 +189,10 @@ content:
       - name: siteUrl
         label: Website address
         type: string
+      - name: showCv
+        label: Show "Download CV" buttons on the site
+        type: boolean
+        default: false
       - name: cv
         label: CV
         type: object

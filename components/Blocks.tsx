@@ -82,10 +82,12 @@ export function ContactCTA({ headingLevel = 2 }: { headingLevel?: 1 | 2 }) {
             <ArrowUpRight className="arrow" />
           </TrackedLink>
         )}
-        <TrackedLink className="btn btn-ghost" href={site.cv.path} download event="cv_download" eventData={{ from: "cta" }}>
-          <Download />
-          Download CV
-        </TrackedLink>
+        {site.showCv && (
+          <TrackedLink className="btn btn-ghost" href={site.cv.path} download event="cv_download" eventData={{ from: "cta" }}>
+            <Download />
+            Download CV
+          </TrackedLink>
+        )}
       </div>
     </div>
   );

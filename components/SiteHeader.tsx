@@ -8,7 +8,7 @@ import { TrackedLink } from "./Tracked";
 import { NAV } from "@/lib/nav";
 
 
-export function SiteHeader({ name, cvPath }: { name: string; cvPath: string }) {
+export function SiteHeader({ name, cvPath }: { name: string; cvPath?: string }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -52,22 +52,26 @@ export function SiteHeader({ name, cvPath }: { name: string; cvPath: string }) {
               {item.label}
             </Link>
           ))}
-          <TrackedLink className="nav-cv" href={cvPath} download event="cv_download" eventData={{ from: "mobile-nav" }}>
-            Download CV
-          </TrackedLink>
+          {cvPath && (
+            <TrackedLink className="nav-cv" href={cvPath} download event="cv_download" eventData={{ from: "mobile-nav" }}>
+              Download CV
+            </TrackedLink>
+          )}
         </nav>
 
         <div className="header-actions">
-          <TrackedLink
-            className="btn btn-sm btn-cv-desktop"
-            href={cvPath}
-            download
-            event="cv_download"
-            eventData={{ from: "header" }}
-          >
-            <Download />
-            CV
-          </TrackedLink>
+          {cvPath && (
+            <TrackedLink
+              className="btn btn-sm btn-cv-desktop"
+              href={cvPath}
+              download
+              event="cv_download"
+              eventData={{ from: "header" }}
+            >
+              <Download />
+              CV
+            </TrackedLink>
+          )}
           <button
             type="button"
             className="menu-toggle"

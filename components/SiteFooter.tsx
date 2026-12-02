@@ -23,9 +23,11 @@ export function SiteFooter() {
                 {n.label}
               </Link>
             ))}
-            <TrackedLink href={site.cv.path} download event="cv_download" eventData={{ from: "footer" }}>
-              Download CV
-            </TrackedLink>
+            {site.showCv && (
+              <TrackedLink href={site.cv.path} download event="cv_download" eventData={{ from: "footer" }}>
+                Download CV
+              </TrackedLink>
+            )}
           </nav>
         </div>
         <div className="footer-bottom">

@@ -37,10 +37,12 @@ export default function ContactPage() {
               <span className="v">{site.location}</span>
             </div>
           )}
-          <TrackedLink className="contact-item" href={site.cv.path} download event="cv_download" eventData={{ from: "contact-card" }}>
-            <span className="label">CV · PDF</span>
-            <span className="v">Download — updated {cvDate}</span>
-          </TrackedLink>
+          {site.showCv && (
+            <TrackedLink className="contact-item" href={site.cv.path} download event="cv_download" eventData={{ from: "contact-card" }}>
+              <span className="label">CV · PDF</span>
+              <span className="v">Download — updated {cvDate}</span>
+            </TrackedLink>
+          )}
         </div>
       </div>
     </section>
