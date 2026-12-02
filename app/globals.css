@@ -651,3 +651,6 @@ a.contact-item:hover { border-color: var(--muted); }
 .rise-4 { animation-delay: 0.24s; }
 .article-row .stretched::after { content: ""; position: absolute; inset: 0; }
 .label svg, .cs-next .label svg { width: 12px; height: 12px; display: inline-block; vertical-align: -1px; }
+
+/* Keep paragraph breaks typed in the editor */
+.hero-intro, .section-head p, .job .summary, .principle p, .panel p { white-space: pre-line; }

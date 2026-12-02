@@ -71,9 +71,11 @@ export default function HomePage() {
                   LinkedIn ↗
                 </TrackedLink>
               )}
-              <TrackedLink href={`mailto:${site.email}`} event="contact_click" eventData={{ channel: "email-hero" }}>
-                {site.email}
-              </TrackedLink>
+              {clean(site.email) && (
+                <TrackedLink href={`mailto:${site.email}`} event="contact_click" eventData={{ channel: "email-hero" }}>
+                  {site.email}
+                </TrackedLink>
+              )}
             </div>
           </div>
 

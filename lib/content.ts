@@ -9,6 +9,11 @@ import capabilities from "@/content/capabilities.json";
 import education from "@/content/education.json";
 import thinking from "@/content/thinking.json";
 
+// Tidy values typed in the editor (stray spaces around names, titles, links).
+for (const k of ["name", "title", "email", "linkedin", "location"] as const) {
+  if (typeof site[k] === "string") (site as Record<string, unknown>)[k] = (site[k] as string).trim();
+}
+
 export { site, experience, capabilities, education, thinking };
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
