@@ -5,6 +5,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { site } from "@/lib/content";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { ScrollGlow } from "@/components/ScrollGlow";
 import "./globals.css";
 
 const description = site.intro;
@@ -64,6 +65,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <div className="backdrop" aria-hidden="true" />
+        <ScrollGlow />
         <SiteHeader name={site.name} cvPath={site.showCv ? site.cv.path : undefined} />
         <main id="main">{children}</main>
         <SiteFooter />
