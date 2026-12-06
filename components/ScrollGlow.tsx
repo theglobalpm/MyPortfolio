@@ -1,36 +1,43 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 
-/** Adds data-scrolling="true" to <html> while the page is being scrolled, and the scroll progress as --scroll. */
+/**
+ * While the page is being scrolled, the paragraph or list item in the middle of the screen
+ * gets a soft light-orange background (class "reading"); it fades when scrolling stops.
+ */
 export function ScrollGlow() {
+  const pathname = usePathname();
+
   useEffect(() => {
     const root = document.documentElement;
     let timer: ReturnType<typeof setTimeout> | undefined;
-    let frame = 0;
     const onScroll = () => {
       root.dataset.scrolling = "true";
       if (timer) clearTimeout(timer);
       timer = setTimeout(() => (root.dataset.scrolling = "false"), 700);
-      if (!frame) {
-        frame = requestAnimationFrame(() => {
-          frame = 0;
-          const max = root.scrollHeight - window.innerHeight;
-          root.style.setProperty("--scroll", String(max > 0 ? Math.min(1, window.scrollY / max) : 0));
-        });
-      }
     };
     window.addEventListener("scroll", onScroll, { passive: true });
+
+    const targets = Array.from(document.querySelectorAll<HTMLElement>("main p, main li")).filter(
+      (t) => !t.closest("nav, .toc, header, footer, .method-step ul")
+    );
+    let obs: IntersectionObserver | undefined;
+    if ("IntersectionObserver" in window) {
+      obs = new IntersectionObserver(
+        (entries) => entries.forEach((e) => e.target.classList.toggle("reading", e.isIntersecting)),
+        { rootMargin: "-42% 0px -42% 0px" }
+      );
+      targets.forEach((t) => obs!.observe(t));
+    }
     return () => {
       window.removeEventListener("scroll", onScroll);
       if (timer) clearTimeout(timer);
-      if (frame) cancelAnimationFrame(frame);
+      obs?.disconnect();
+      targets.forEach((t) => t.classList.remove("reading"));
     };
-  }, []);
-  return (
-    <>
-      <div className="scroll-glow" aria-hidden="true" />
-      <div className="scroll-bar" aria-hidden="true" />
-    </>
-  );
+  }, [pathname]);
+
+  return null;
 }
