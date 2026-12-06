@@ -143,8 +143,9 @@ function renderMarkdown(md: string): { html: string; toc: TocItem[] } {
     return baseParagraph(token);
   };
   renderer.image = function ({ href, title, text }) {
-    const t = title ? ` title="${title}"` : "";
-    return `<figure><img src="${href}" alt="${text}" loading="lazy"${t} />${text ? `<figcaption>${text}</figcaption>` : ""}</figure>`;
+    const esc = (v: string) => v.replace(/"/g, "&quot;");
+    const caption = title || text;
+    return `<figure><a href="${href}" target="_blank" rel="noopener"><img src="${href}" alt="${esc(text || "")}" loading="lazy" /></a>${caption ? `<figcaption>${caption}</figcaption>` : ""}</figure>`;
   };
   const html = marked.parse(md, { renderer, async: false }) as string;
   return { html, toc };

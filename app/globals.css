@@ -655,3 +655,4 @@ a.contact-item:hover { border-color: var(--muted); }
 /* Keep paragraph breaks typed in the editor */
 .hero-intro, .section-head p, .job .summary, .principle p, .panel p { white-space: pre-line; }
 .case-main p, .page-head p.lead { white-space: pre-line; }
+.prose figure a { border: 0; display: block; cursor: zoom-in; }
