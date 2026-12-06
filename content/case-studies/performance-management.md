@@ -103,6 +103,14 @@ Peer visibility, meaning whether people can see colleagues' performance, is an H
 - Lock each period, and keep a visible history of every change.
 - Make the same calculation serve weekly monitoring and the end-of-term review, so there's **one number in both modes**.
 
+### Prototype screens
+
+*Screens from the V1 manager prototype.*
+
+![Manager overview for Term 3 2026: region overall score, sales revenue, collections, sign-ups, CoA, CoR, upcoming and overdue invoices, and weekly 3X revenue per relationship manager against target](/images/performance-management/manager-overview.webp "Manager overview: term-to-date score for each metric against target, invoices due, and each RM's weekly 3X revenue against their target line.")
+
+![Weekly collections chart showing confirmed and unconfirmed collections per week against the weekly target and the amount needed per week, with this week's schools due and term-to-date progress](/images/performance-management/weekly-collections.webp "By week: confirmed vs unconfirmed collections against the weekly target and what's needed per week, plus this week's schools due and term-so-far progress.")
+
 ## Validation plan
 
 - Reconcile Flow *and* Power BI against source data for 2–3 periods, rather than against each other.
