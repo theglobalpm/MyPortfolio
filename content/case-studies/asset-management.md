@@ -3,7 +3,7 @@ title: Asset Management
 slug: asset-management
 order: 3
 status: in-progress
-reviewed: false
+reviewed: true
 summary: " A centralised asset management solution designed to give the organisation end-to-end visibility and control over its physical assets. The project addresses fragmented asset records, undocumented handovers, limited accountability and gaps in employee clearance by introducing a structured asset lifecycle covering onboarding, assignment, transfers, maintenance and offboarding. It aims to establish a reliable record of what the organisation owns, who is responsible for each asset, where it is located and its current condition, supported by approvals and an auditable history of asset movements and changes."
 domain: Operational workflows
 organisation: Zeraki

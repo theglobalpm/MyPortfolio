@@ -3,7 +3,7 @@ title: ZL Subscription & Product Activation
 slug: subscription-activation
 order: 5
 status: in-progress
-reviewed: false
+reviewed: true
 summary: "A subscription-based platform supporting two business models: B2B and B2B2C.\n•\tB2B: Institutions pay directly for the service. The platform manages billing, invoicing, payment tracking, access control, subscriptions and applicable churn processes.\n•\tB2B2C: End users make payments directly through a separate customer-facing platform. The system integrates payment confirmations with institutional billing records, automating invoice generation, tax invoicing where applicable, and collection reconciliation.\nThe product ensures consistent billing, payment visibility and subscription management across both business models.\n\n"
 domain: SaaS & subscriptions
 organisation: Zeraki

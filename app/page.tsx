@@ -1,14 +1,11 @@
 import Link from "next/link";
 import {
   clean,
-  education,
   experience,
-  getArticles,
   getCaseStudies,
   site,
   thinking,
   warnPlaceholders,
-  formatDate,
 } from "@/lib/content";
 import { CaseCard } from "@/components/CaseCard";
 import { SectionHead } from "@/components/SectionHead";
@@ -20,7 +17,6 @@ import { ArrowRight, ArrowUpRight, Download } from "@/components/icons";
 export default function HomePage() {
   warnPlaceholders();
   const cases = getCaseStudies();
-  const articles = getArticles().slice(0, 2);
   const linkedin = clean(site.linkedin);
 
   // Split the positioning line so the second half can be dimmed.
@@ -144,42 +140,6 @@ export default function HomePage() {
             ))}
           </div>
           <MoreLink href="/experience">Full experience &amp; education</MoreLink>
-        </div>
-      </section>
-
-      {/* ---------------- Research ---------------- */}
-      <section className="section" aria-labelledby="research-title">
-        <div className="container">
-          <SectionHead
-            index="05"
-            label="Research & writing"
-            title="Notes from the work"
-            id="research-title"
-            description={`${education.degrees[0] ? `${education.degrees[0].qualification}, ${education.degrees[0].institution.split(" (")[0]}. ` : ""}Writing on product practice, AI and digital transformation.`}
-          />
-          {articles.length ? (
-            <div>
-              {articles.map((a) => (
-                <article key={a.slug} className="article-row">
-                  <time dateTime={a.date}>{formatDate(a.date)}</time>
-                  <div>
-                    <h3>
-                      <Link href={`/research/${a.slug}`} className="stretched">
-                        {a.title}
-                      </Link>
-                    </h3>
-                    <p>{a.summary}</p>
-                  </div>
-                  <span className="case-arrow" aria-hidden="true">
-                    <ArrowUpRight />
-                  </span>
-                </article>
-              ))}
-            </div>
-          ) : (
-            <div className="empty">First articles are on the way.</div>
-          )}
-          <MoreLink href="/research">Research &amp; thought leadership</MoreLink>
         </div>
       </section>
 

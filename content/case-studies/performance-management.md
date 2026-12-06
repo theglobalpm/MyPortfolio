@@ -2,7 +2,7 @@
 title: Performance Management Module
 order: 1
 status: in-progress
-reviewed: false
+reviewed: true
 summary: >-
   A single, trusted view of revenue, collections, sign-ups and churn — with
   agreed thresholds — so management can act on performance for Sales Team 

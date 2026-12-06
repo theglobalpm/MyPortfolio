@@ -111,44 +111,6 @@ content:
         options:
           media: images
 
-  # ---------------------------------------------------------------- Articles
-  - name: articles
-    label: Research & articles
-    type: collection
-    path: content/articles
-    filename: "{year}-{month}-{day}-{primary}.md"
-    view:
-      fields: [title, date, draft]
-      primary: title
-      default:
-        sort: date
-        order: desc
-    fields:
-      - name: title
-        label: Title
-        type: string
-        required: true
-      - name: date
-        label: Publication date
-        type: date
-        required: true
-      - name: summary
-        label: Summary
-        type: text
-      - name: tags
-        label: Tags
-        type: string
-        list: true
-      - name: draft
-        label: Draft (hidden from the site)
-        type: boolean
-        default: true
-      - name: body
-        label: Article
-        type: rich-text
-        options:
-          media: images
-
   # ---------------------------------------------------------------- Profile
   - name: site
     label: Profile & contact
