@@ -246,6 +246,16 @@ The proposed capability should support the relationship between physical asset r
 
 This enables more reliable asset reconciliation and audit preparation.
 
+**Product screenshots**
+
+*Screens from the FLOW Assets module, shown with sample data.*
+
+![Operations dashboard: assets waiting for signature, assets issued but not yet signed for, assets on record, vehicles grounded or with insurance due, and stock items below minimum](/images/asset-management/dashboard.webp "Operations dashboard: sign-offs waiting, issued-but-unsigned assets, vehicles needing attention and low stock at a glance.")
+
+![Asset register listing each asset's tag, make and model, serial number, current holder, condition and status, with search and filters by type, status and condition](/images/asset-management/asset-register.webp "Asset register: every asset with its tag, serial, holder, condition and status, searchable and filterable.")
+
+![Register asset form with type, make and model, specs, serial number, new or refurbished, and warranty date](/images/asset-management/register-asset-form.webp "Registering an asset: required make, model and serial number, plus specs, condition at purchase and warranty.")
+
 **Business rules and edge cases**
 
 The proposed product requirements need to account for the following rules:
