@@ -2,25 +2,55 @@
   "categories": [
     {
       "name": "Product Management",
-      "items": ["Product strategy", "Product discovery", "Roadmap management", "Backlog prioritisation", "Product lifecycle management", "Stakeholder management"]
+      "items": [
+        "Product strategy",
+        "Product discovery",
+        "Roadmap management",
+        "Backlog prioritisation",
+        "Product lifecycle management",
+        "Stakeholder management"
+      ]
     },
     {
       "name": "Product Documentation",
-      "items": ["PRDs", "User stories", "Acceptance criteria", "Business rules", "Functional requirements", "Process documentation"]
+      "items": [
+        "PRDs",
+        "User stories",
+        "Acceptance criteria",
+        "Business rules",
+        "Functional requirements",
+        "Process documentation"
+      ]
     },
     {
       "name": "Analytics & BI",
-      "items": ["KPI definition", "Performance metrics", "Revenue analytics", "Customer churn", "Business reporting"]
+      "items": [
+        "KPI definition",
+        "Performance metrics",
+        "Revenue analytics",
+        "Customer churn",
+        "Business reporting"
+      ]
     },
     {
       "name": "Technology & Delivery",
-      "items": ["Agile methodologies", "Sprint planning", "Product testing", "UAT", "Systems analysis", "Cross-functional collaboration"]
+      "items": [
+        "Agile methodologies",
+        "Sprint planning",
+        "Product testing",
+        "UAT",
+        "Systems analysis",
+        "Cross-functional collaboration"
+      ]
     },
     {
       "name": "Emerging Technology",
-      "items": ["AI-enabled products", "AI agents", "Workflow automation", "Digital innovation", "AI product discovery"]
+      "items": [
+        "AI-enabled products",
+        "AI agents",
+        "Digital innovation",
+        "AI product discovery"
+      ]
     }
-  ],
-  "_tools_readme": "List only tools you have used for real work. Leave the array empty to hide the toolkit row.",
-  "tools": []
+  ]
 }
