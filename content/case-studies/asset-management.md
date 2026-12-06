@@ -7,8 +7,8 @@ reviewed: false
 summary: " A centralised asset management solution designed to give the organisation end-to-end visibility and control over its physical assets. The project addresses fragmented asset records, undocumented handovers, limited accountability and gaps in employee clearance by introducing a structured asset lifecycle covering onboarding, assignment, transfers, maintenance and offboarding. It aims to establish a reliable record of what the organisation owns, who is responsible for each asset, where it is located and its current condition, supported by approvals and an auditable history of asset movements and changes."
 domain: Operational workflows
 organisation: Zeraki
-role: Product Manager — lifecycle design, requirements and UAT
-timeframe: REPLACE — e.g. 2025
+role: Product Manager — end-to-end lifecycle design, requirements and UAT
+timeframe: "2026"
 focus:
   - Asset onboarding
   - Asset registration
@@ -26,10 +26,6 @@ contribution:
     - Defined asset states, transitions and the approval rules for each.
     - Wrote the PRD, user stories and acceptance criteria.
     - Designed and ran UAT with operations, including offboarding scenarios.
-  team:
-    - Engineering built the asset register, workflows and notifications.
-    - Operations supplied the existing inventory and validated workflows.
-    - Finance defined depreciation and write-off requirements.
 metrics:
   - value: REPLACE
     label: Assets with a known current holder
