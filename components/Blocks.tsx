@@ -8,8 +8,7 @@ export function Methodology() {
     <ol className="method" aria-label="Product delivery methodology" style={{ listStyle: "none", margin: 0, padding: 0 }}>
       {thinking.methodology.map((m, i) => (
         <li key={m.step} className="method-step">
-          <span className="n">{String(i + 1).padStart(2, "0")} / 06</span>
-          <span className="method-progress" aria-hidden="true" />
+          <span className="n">{String(i + 1).padStart(2, "0")}</span>
           <h3>{m.step}</h3>
           <p>{m.summary}</p>
           <ul>
