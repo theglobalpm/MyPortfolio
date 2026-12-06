@@ -81,48 +81,6 @@ export default function HomePage() {
             </div>
           </div>
 
-          <aside className="spec rise rise-3" aria-label="Profile summary">
-            <div className="spec-top">
-              <span className="label" style={{ fontSize: 11 }}>
-                profile.prd
-              </span>
-              <span className="spec-dots" aria-hidden="true">
-                <i />
-                <i />
-                <i />
-              </span>
-            </div>
-            <dl className="spec-body">
-              <div className="spec-row">
-                <dt>Role</dt>
-                <dd>{site.title}</dd>
-              </div>
-              <div className="spec-row">
-                <dt>Based in</dt>
-                <dd>{site.location}</dd>
-              </div>
-              <div className="spec-row">
-                <dt>Domains</dt>
-                <dd>
-                  <span className="chips">
-                    {site.domains.map((d) => (
-                      <span key={d} className="chip">
-                        {d}
-                      </span>
-                    ))}
-                  </span>
-                </dd>
-              </div>
-              <div className="spec-row">
-                <dt>Method</dt>
-                <dd>{thinking.methodology.map((m) => m.step).join(" → ")}</dd>
-              </div>
-              <div className="spec-row">
-                <dt>Open to</dt>
-                <dd className="muted">{site.openTo}</dd>
-              </div>
-            </dl>
-          </aside>
         </div>
       </section>
 

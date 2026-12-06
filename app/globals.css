@@ -656,3 +656,18 @@ a.contact-item:hover { border-color: var(--muted); }
 .hero-intro, .section-head p, .job .summary, .principle p, .panel p { white-space: pre-line; }
 .case-main p, .page-head p.lead { white-space: pre-line; }
 .prose figure a { border: 0; display: block; cursor: zoom-in; }
+
+/* Home hero: single full-width column (profile card removed) */
+.hero-grid { grid-template-columns: minmax(0, 1fr); }
+.hero h1 { max-width: none; font-size: clamp(40px, 7vw, 104px); text-wrap: balance; }
+.hero-intro { max-width: none; }
+@media (max-width: 620px) {
+  .hero { padding-top: 40px; }
+  .hero h1 { font-size: clamp(36px, 11vw, 48px); line-height: 1.02; }
+  .hero-intro { font-size: 16px; line-height: 1.6; margin-top: 24px; }
+  .hero-actions { gap: 10px; }
+  .hero-actions .btn { flex: 1 1 auto; justify-content: center; }
+  .hero-links { gap: 12px 20px; }
+  .hero-links a { word-break: break-all; }
+  .hero-eyebrow { margin-bottom: 20px; }
+}
