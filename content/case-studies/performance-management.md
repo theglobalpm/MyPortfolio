@@ -27,6 +27,19 @@ contribution:
       Wrote the PRD, user stories and acceptance criteria; owned backlog
       prioritisation.
     - "Led UAT and end-to-end discovery process "
+metrics:
+  - value: "50%"
+    label: Fewer people keeping personal trackers, within two terms of cut-over
+    kind: target
+  - value: "75%"
+    label: Fewer disputes raised after the period lock
+    kind: target
+  - value: "100%"
+    label: Termly reviews run in Flow, not Excel, in the first term after cut-over
+    kind: target
+  - value: "0%"
+    label: PIP, promotion or commission decisions reopened because a locked figure changed
+    kind: target
 ---
 ## Project overview
 
