@@ -671,3 +671,37 @@ a.contact-item:hover { border-color: var(--muted); }
   .hero-links a { word-break: break-all; }
   .hero-eyebrow { margin-bottom: 20px; }
 }
+
+/* ---- Mobile & small-screen safety (all devices, incl. Android) ---- */
+.cs-layout > *, .hero-grid > *, .split > *, .contrib > *, .job > *, .section-head > *, .article-row > *, .case-card > * { min-width: 0; }
+.prose, .case-main, .panel, .metric, .job, .principle, .cap-card, .contact-item { overflow-wrap: anywhere; word-break: normal; }
+.prose img, .prose figure, .prose video { max-width: 100%; }
+.prose table { max-width: 100%; -webkit-overflow-scrolling: touch; }
+@media (max-width: 960px) {
+  .cs-layout { grid-template-columns: minmax(0, 1fr); }
+  .prose h2 .anchor { display: none; }
+}
+@media (max-width: 720px) {
+  .prose { font-size: 16px; }
+  .prose td:first-child { white-space: normal; }
+  .prose th, .prose td { padding: 10px 10px; }
+  .btn { white-space: normal; height: auto; min-height: 44px; padding: 10px 18px; text-align: center; line-height: 1.3; }
+  .chip, .status { white-space: normal; height: auto; min-height: 26px; padding-top: 3px; padding-bottom: 3px; }
+  .metrics { grid-template-columns: minmax(0, 1fr); }
+  .contrib .panel, .panel, .metric, .cap-card, .principle { padding: 20px; }
+  .page-head h1 { font-size: clamp(32px, 9vw, 44px); overflow-wrap: anywhere; }
+  .section-head h2 { font-size: clamp(28px, 8vw, 40px); }
+  .case-card { padding: 20px; }
+  .case-main h3 { padding-right: 44px; }
+  .cs-hero-meta .v, .breadcrumb { overflow-wrap: anywhere; }
+}
+@media (max-width: 360px) {
+  .container { padding: 0 16px; }
+  .hero h1 { font-size: 34px; }
+  .brand span:last-child { font-size: 15px; }
+}
+.contact-grid { grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); }
+.cap-grid { grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); }
+.metrics { grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); }
+.contact-grid > *, .cap-grid > *, .metrics > * { min-width: 0; }
+.contact-item .v { overflow-wrap: anywhere; }
