@@ -3,20 +3,11 @@ import path from "node:path";
 import matter from "gray-matter";
 import { marked } from "marked";
 
-import site from "@/content/site.json";
+import siteRaw from "@/content/site.json";
 import experienceRaw from "@/content/experience.json";
 import capabilitiesRaw from "@/content/capabilities.json";
 import educationRaw from "@/content/education.json";
 import thinkingRaw from "@/content/thinking.json";
-
-// Tidy values typed in the editor (stray spaces around names, titles, links).
-for (const k of ["name", "title", "email", "linkedin", "location"] as const) {
-  if (typeof site[k] === "string") (site as Record<string, unknown>)[k] = (site[k] as string).trim();
-}
-
-site.domains = (site.domains ?? []).map((d) => String(d).trim()).filter(Boolean);
-// If the CV field is cleared in the editor, keep the download working.
-site.cv = { ...site.cv, path: (site.cv?.path || "/cv/GlobalPMTeky-CV.pdf").trim() };
 
 /* Content typed loosely so fields left empty or removed in the editor never break the build. */
 type Raw = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
@@ -53,7 +44,24 @@ export const thinking = {
   methodology: ((thR.methodology ?? []) as Raw[]).map((m) => ({ step: str(m.step), summary: str(m.summary), outputs: arr(m.outputs) })).filter((m) => m.step),
 };
 
-export { site };
+/* Profile — every field optional in the editor; sensible defaults keep the build working. */
+const siteR = (siteRaw as unknown as Raw) ?? {};
+export const site = {
+  name: str(siteR.name) || "Gatwiri Ireri",
+  title: str(siteR.title) || "Product Manager",
+  siteUrl: str(siteR.siteUrl) || "https://gatwiriirerimy-portfolio.vercel.app",
+  positioning: str(siteR.positioning),
+  intro: str(siteR.intro),
+  about: str(siteR.about),
+  domains: arr(siteR.domains),
+  openTo: str(siteR.openTo),
+  email: str(siteR.email),
+  linkedin: str(siteR.linkedin),
+  location: str(siteR.location),
+  showCv: !!siteR.showCv,
+  cv: { path: str(siteR.cv?.path) || "/cv/GlobalPMTeky-CV.pdf", updated: str(siteR.cv?.updated) },
+  links: ((siteR.links ?? []) as Raw[]).map((l) => ({ label: str(l.label), href: str(l.href) })).filter((l) => l.href),
+};
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
 
@@ -88,6 +96,20 @@ function slugify(text: string) {
     .replace(/(^-|-$)/g, "");
 }
 
+const SECTION_NAMES = new Set(
+  [
+    "Project overview", "Overview", "Business context", "Context", "Problem definition", "Problem", "Problem statement",
+    "Discovery and research", "Discovery & research", "Discovery", "Research", "Product objectives", "Objectives", "Goals",
+    "My role and ownership", "My role", "Role and ownership", "Product strategy", "Strategy", "Scope and prioritisation",
+    "Scope & prioritisation", "Scope and prioritization", "Scope", "Prioritisation", "Solution design", "Solution",
+    "Business rules and edge cases", "Business rules & edge cases", "Business rules", "Edge cases",
+    "Stakeholder collaboration", "Stakeholders", "Execution and delivery", "Execution & delivery", "Delivery",
+    "Testing and validation", "Testing & validation", "Testing", "Validation", "Outcomes and measurable impact",
+    "Outcomes & measurable impact", "Outcomes", "Impact", "Results", "Lessons learned", "Lessons learnt", "Lessons",
+    "Next steps", "Important product considerations",
+  ].map((s) => s.toLowerCase())
+);
+
 /** Renders Markdown to HTML and gives every H2 an id so it can be linked from a table of contents. */
 function renderMarkdown(md: string): { html: string; toc: TocItem[] } {
   const toc: TocItem[] = [];
@@ -101,6 +123,24 @@ function renderMarkdown(md: string): { html: string; toc: TocItem[] } {
       return `<h2 id="${id}"><a href="#${id}" class="anchor" aria-hidden="true" tabindex="-1">#</a>${this.parser.parseInline(token.tokens)}</h2>\n`;
     }
     return baseHeading(token);
+  };
+  // Many editors make section titles bold instead of using a heading. A paragraph that is only bold text
+  // becomes a section heading (H2, listed in "On this page") when it is a standard section name,
+  // otherwise a sub-heading (H3).
+  const baseParagraph = renderer.paragraph.bind(renderer);
+  renderer.paragraph = function (token) {
+    const only = token.tokens?.length === 1 ? token.tokens[0] : null;
+    if (only && only.type === "strong") {
+      const inner = this.parser.parseInline((only as { tokens: typeof token.tokens }).tokens);
+      const plain = inner.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&#39;|&apos;/g, "'").trim();
+      if (SECTION_NAMES.has(plain.toLowerCase().replace(/[:.]$/, ""))) {
+        const id = slugify(plain);
+        toc.push({ id, title: plain });
+        return `<h2 id="${id}"><a href="#${id}" class="anchor" aria-hidden="true" tabindex="-1">#</a>${inner}</h2>\n`;
+      }
+      if (plain.length <= 120) return `<h3>${inner}</h3>\n`;
+    }
+    return baseParagraph(token);
   };
   renderer.image = function ({ href, title, text }) {
     const t = title ? ` title="${title}"` : "";
@@ -150,7 +190,7 @@ function toCaseStudy(file: string): CaseStudy {
     title: data.title,
     shortTitle: data.shortTitle,
     status: (data.status ?? "proposed") as ProjectStatus,
-    summary: data.summary ?? "",
+    summary: String(data.summary ?? "").trim(),
     domain: data.domain ?? "",
     organisation: data.organisation,
     role: data.role ?? "",
