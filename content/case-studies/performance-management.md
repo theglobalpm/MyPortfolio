@@ -103,7 +103,7 @@ Peer visibility, meaning whether people can see colleagues' performance, is an H
 - Every termly review in the first term after cut-over run in Flow, not Excel.
 - No PIP, promotion or commission decision reopened because a locked figure changed.
 
-## Gaps I'm naming
+## Gaps
 
 I didn't interview Finance or leadership, and spoke to only one manager. Their needs are still assumptions, and they'll be tested before anyone designs the Regional and Review view. No one currently owns metric definitions. Naming a sponsor is the first gate before build.
 
