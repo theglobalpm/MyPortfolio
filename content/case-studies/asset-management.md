@@ -356,11 +356,11 @@ The intended success measures include:
 |  |  |
 | ------------------------------------------------------------ | ---------------------------- |
 | **Metric** | **What it measures** |
-| % of active assets with confirmed current holders | Asset accountability |
-| % of assets with documented condition | Asset record completeness |
-| % of employee exits with documented asset clearance | Clearance compliance |
+| 99% of active assets with confirmed current holders | Asset accountability |
+| 100% of assets with documented condition | Asset record completeness |
+| 100% of employee exits with documented asset clearance | Clearance compliance |
 | Number of unaccounted-for assets | Asset loss and tracking gaps |
-| % of transfers recorded at handover | Chain-of-custody integrity |
+| 100% of transfers recorded at handover | Chain-of-custody integrity |
 | Number of physical-to-financial reconciliation discrepancies | Financial accuracy |
 | Time required to retrieve an employee's asset list | Operational efficiency |
 | Time from damage report to recorded asset status | Issue management efficiency |
