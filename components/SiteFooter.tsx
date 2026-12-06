@@ -34,7 +34,6 @@ export function SiteFooter() {
           <span>
             © {year} {site.name}
           </span>
-          <span>Case studies describe my own work; confidential details are redacted or recreated.</span>
         </div>
       </div>
     </footer>
